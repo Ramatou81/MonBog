@@ -1,0 +1,42 @@
+
+<h1 class="text-2xl font-semibold mb-6 text-gray-900">Ajouter un commentaire pour l'article : <%= @article.title %></h1>
+
+<%= form_with model: [@article, @comment], local: true, class: "max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-lg" do |form| %>
+
+  <% if @comment.errors.any? %>
+    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded-md">
+      <h2 class="font-semibold text-lg">Erreurs :</h2>
+      <ul class="list-disc pl-5">
+        <% @comment.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-4">
+    <%= form.label :author, "Auteur", class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= form.text_field :author, class: "w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500", required: true %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.label :content, "Contenu", class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= form.text_area :content, rows: 4, class: "w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500", required: true %>
+  </div>
+
+  <%# Si l'utilisateur est admin, il peut choisir le statut, sinon statut caché à "pending" (ou statut par défaut) %>
+  <% if current_user.role == 'admin' %>
+    <div class="mb-6">
+      <%= form.label :status, "Statut", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.select :status, Comment.statuses.keys.map { |s| [s.titleize, s] }, {}, class: "w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" %>
+    </div>
+  <% else %>
+    <%= form.hidden_field :status, value: "pending" %>
+  <% end %>
+
+  <div class="flex justify-between items-center">
+    <%= form.submit "Ajouter le commentaire", class: "bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-md font-semibold transition duration-200" %>
+    <%= link_to 'Retour', admin_article_path(@article), class: "text-gray-500 hover:text-indigo-600 text-sm" %>
+  </div>
+
+<% end %>

@@ -1,0 +1,44 @@
+
+<%= form_with model: [:redacteur, article], local: true, html: { multipart: true }, class: "space-y-6" do |form| %>
+  <!-- Titre -->
+  <div>
+    <%= form.label :title, "Titre", class: "block text-sm font-medium text-gray-700" %>
+    <%= form.text_field :title, required: true,
+        class: "mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 focus:ring-blue-500 focus:border-blue-500" %>
+  </div>
+
+  <!-- Contenu -->
+  <div>
+    <%= form.label :content, "Contenu", class: "block text-sm font-medium text-gray-700" %>
+    <%= form.text_area :content, rows: 10, required: true,
+        class: "mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 focus:ring-blue-500 focus:border-blue-500" %>
+  </div>
+
+  <!-- Catégorie -->
+  <div>
+    <%= form.label :category_id, "Catégorie", class: "block text-sm font-medium text-gray-700" %>
+    <%= form.collection_select :category_id, Category.all, :id, :name,
+        { prompt: "Choisir une catégorie" },
+        { class: "mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 focus:ring-blue-500 focus:border-blue-500" } %>
+  </div>
+
+  <!-- Statut -->
+  <div>
+    <%= form.label :status, "Statut", class: "block text-sm font-medium text-gray-700" %>
+    <%= form.select :status, Article.statuses.keys.map { |s| [s.humanize, s] }, {},
+        class: "mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 focus:ring-blue-500 focus:border-blue-500" %>
+  </div>
+
+  <!-- Images -->
+  <div>
+    <%= form.label :images, "Images", class: "block text-sm font-medium text-gray-700" %>
+    <%= form.file_field :images, multiple: true, accept: "image/*",
+        class: "mt-1 block w-full text-sm text-gray-700" %>
+  </div>
+
+  <!-- Bouton d'envoi -->
+  <div>
+    <%= form.submit "Enregistrer",
+        class: "inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition" %>
+  </div>
+<% end %>

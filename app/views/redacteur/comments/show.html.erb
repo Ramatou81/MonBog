@@ -1,0 +1,27 @@
+
+<h2 class="text-xl font-semibold mb-4">Commentaires</h2>
+
+<% comments = current_user.admin? ? @article.comments.recent : @article.comments.visible.recent %>
+
+<% if comments.any? %>
+  <% comments.each do |comment| %>
+    <div class="mb-4 border-b pb-2">
+      <strong><%= comment.display_author %></strong>
+      <p><%= comment.content %></p>
+      <small><%= l(comment.created_at, format: :short) %></small>
+
+      <% if current_user.admin? || (current_user.redacteur? && comment.user_id == current_user.id) %>
+        <div class="mt-1 space-x-2">
+          <%= link_to 'Modifier', edit_admin_article_comment_path(@article.secure_id, comment),
+                      class: "text-blue-600 hover:underline" %>
+          <%= link_to 'Supprimer', admin_article_comment_path(@article.secure_id, comment),
+                      method: :delete,
+                      data: { confirm: 'Êtes-vous sûr ?' },
+                      class: "text-red-600 hover:underline" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+<% else %>
+  <p class="text-gray-600 italic">Aucun commentaire pour le moment.</p>
+<% end %>

@@ -1,0 +1,21 @@
+
+<%= form_with(model: [:redacteur, article, comment]) do |f| %>
+  <div class="mb-4">
+    <%= f.label :content, "Votre commentaire", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_area :content, rows: 4, class: "mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %>
+  </div>
+
+  <%= f.hidden_field :author, value: current_user.name %>
+
+  <div class="mb-4">
+    <%= f.label :status, "Statut", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.select :status,
+          options_for_select(Comment.statuses.keys.map { |k| [k.humanize.capitalize, k] }, comment.status || 'accepted'),
+          {},
+          class: "mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %>
+  </div>
+
+  <div class="mt-4">
+    <%= f.submit "Commenter", class: "inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+  </div>
+<% end %>

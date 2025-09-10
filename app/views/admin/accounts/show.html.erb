@@ -1,0 +1,21 @@
+
+<% content_for :title, "Mon compte" %>
+
+<div class="max-w-3xl mx-auto mt-10 bg-white p-8 rounded-xl shadow-md">
+  <h1 class="text-3xl font-bold text-gray-900 mb-6">Informations du compte</h1>
+
+  <% if @account.present? %>
+    <div class="space-y-4 text-gray-700">
+      <p><strong>Nom du compte :</strong> <%= @account.name %></p>
+      <p><strong>ID du compte :</strong> <%= @account.id %></p>
+      <p><strong>Date de création :</strong> <%= l(@account.created_at, format: :long) %></p>
+      <p><strong>Dernière mise à jour :</strong> <%= l(@account.updated_at, format: :long) %></p>
+    </div>
+
+    <div class="mt-8">
+      <%= link_to 'Modifier le compte', edit_admin_account_path(@account), class: 'inline-block text-blue-600 hover:underline font-medium' %>
+    </div>
+  <% else %>
+    <p class="text-red-600 font-semibold">Aucun compte trouvé pour cet utilisateur.</p>
+  <% end %>
+</div>

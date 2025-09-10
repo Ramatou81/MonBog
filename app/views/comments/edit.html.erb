@@ -1,0 +1,36 @@
+
+<h1 class="text-3xl font-extrabold mb-8 text-gray-900">Modifier le commentaire</h1>
+
+<%= form_with(model: [@article, @comment], local: true, class: "max-w-xl mx-auto") do |form| %>
+  <div class="mb-6">
+    <%= form.label :author, "Auteur", class: "block text-sm font-medium text-gray-700 mb-2" %>
+    <% if current_user.admin? %>
+      <%= form.text_field :author, class: "w-full rounded-md border border-gray-300 px-4 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" %>
+    <% else %>
+      <%= form.text_field :author, value: @comment.author, disabled: true, class: "w-full rounded-md border border-gray-300 bg-gray-100 cursor-not-allowed px-4 py-2" %>
+      <%= form.hidden_field :author %>
+    <% end %>
+  </div>
+
+  <div class="mb-6">
+    <%= form.label :content, "Contenu", class: "block text-sm font-medium text-gray-700 mb-2" %>
+    <%= form.text_area :content, rows: 5, class: "w-full rounded-md border border-gray-300 px-4 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition resize-none" %>
+  </div>
+
+  <% if current_user.admin? %>
+    <div class="mb-6">
+      <%= form.label :status, "Statut", class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= form.select :status, options_for_select([
+            ['Approuvé', 'accepted'],
+            ['Rejeté', 'rejected'],
+            ['Archivé', 'archived']
+          ], @comment.status),
+          {}, class: "w-full rounded-md border border-gray-300 px-4 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" %>
+    </div>
+  <% end %>
+
+  <div class="flex items-center space-x-4">
+    <%= form.submit "Mettre à jour", class: "bg-blue-600 text-white font-semibold px-6 py-2 rounded-md hover:bg-blue-700 transition" %>
+    <%= link_to "Annuler", article_path(@article), class: "text-gray-600 hover:text-gray-900 transition" %>
+  </div>
+<% end %>

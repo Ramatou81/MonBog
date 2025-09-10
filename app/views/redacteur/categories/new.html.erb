@@ -1,0 +1,31 @@
+
+<h1>Nouvelle catégorie</h1>
+
+<%= form_with(model: [:redacteur, @category], local: true) do |form| %>
+  <% if @category.errors.any? %>
+    <div class="errors">
+      <h2><%= pluralize(@category.errors.count, "erreur") %> empêchent la sauvegarde :</h2>
+      <ul>
+        <% @category.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Nom" %><br>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :description, "Description" %><br>
+    <%= form.text_area :description %>
+  </div>
+
+  <div>
+    <%= form.submit "Créer la catégorie" %>
+  </div>
+<% end %>
+
+<%= link_to "Retour à la liste", redacteur_categories_path %>

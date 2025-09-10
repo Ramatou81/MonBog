@@ -1,0 +1,41 @@
+
+<h1 class="text-4xl font-extrabold text-gray-900 mb-10 text-center sm:text-left">Éditer le commentaire</h1>
+
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-lg sm:p-10">
+  <%= form_with model: @comment, url: admin_article_comment_path(@comment.article.id, @comment), method: :patch, local: true, class: "space-y-8" do |f| %>
+    
+    <div>
+      <%= f.label :author, "Auteur", class: "block text-sm font-medium text-gray-700 mb-3" %>
+      <%= f.text_field :author, 
+            class: "block w-full rounded-md border border-gray-300 px-5 py-3 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition", 
+            required: true %>
+    </div>
+
+    <div>
+      <%= f.label :content, "Contenu", class: "block text-sm font-medium text-gray-700 mb-3" %>
+      <%= f.text_area :content, rows: 5, 
+            class: "block w-full rounded-md border border-gray-300 px-5 py-3 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition resize-y", 
+            required: true %>
+    </div>
+
+    <%# Affiche le champ status seulement si l'utilisateur est admin %>
+    <% if current_user.role == 'admin' %>
+      <div>
+        <%= f.label :status, "Statut", class: "block text-sm font-medium text-gray-700 mb-3" %>
+        <%= f.select :status, Comment.statuses.keys.map { |status| [status.humanize, status] }, 
+              class: "block w-full rounded-md border border-gray-300 px-5 py-3 text-gray-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition", 
+              required: true %>
+      </div>
+    <% else %>
+      <%# Si pas admin, on conserve le statut caché pour ne pas le perdre à la mise à jour %>
+      <%= f.hidden_field :status %>
+    <% end %>
+
+    <div>
+      <%= f.submit "Mettre à jour", class: "w-full bg-indigo-600 text-white text-lg font-semibold rounded-md py-3 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-400 focus:ring-opacity-50 transition" %>
+    </div>
+
+  <% end %>
+
+  <%= link_to "← Retour à la liste des commentaires", admin_article_comments_path(@comment.article.id), class: "inline-block mt-8 text-indigo-600 font-semibold hover:underline" %>
+</div>

@@ -1,0 +1,55 @@
+
+<h1 class="text-3xl font-bold text-gray-800 mb-8">
+  Commentaires pour l'article : <%= @article.title %>
+</h1>
+
+<% if @comments.any? %>
+  <ul class="space-y-6">
+    <% @comments.each do |comment| %>
+      <li class="bg-white border border-gray-200 rounded-lg p-6 shadow-md">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0">
+            <% if comment.respond_to?(:author_email) && comment.author_email.present? %>
+              <%= gravatar_image_tag(comment.author_email, size: 32, class: "rounded-full") %>
+            <% else %>
+              <div class="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center text-sm font-bold text-white">
+                <%= comment.author[0].upcase %>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="flex-1">
+            <p class="text-gray-800 font-semibold mb-1">
+              <%= comment.author %>
+              <%# Afficher "Admin" si le commentateur est admin (si association user existe) %>
+              <% if comment.user&.admin? %>
+                <span class="ml-2 text-xs bg-yellow-200 text-yellow-800 px-2 py-1 rounded-full" aria-label="Commentaire posté par un administrateur">Admin</span>
+              <% end %>
+            </p>
+
+            <p class="text-gray-700 leading-relaxed mb-2">
+              <%= comment.content %>
+            </p>
+
+            <p class="text-sm italic text-gray-500">
+              Statut : <span class="font-normal"><%= comment.status.humanize %></span>
+            </p>
+
+            <% if current_user&.admin? || comment.author == current_user&.username %>
+              <div class="mt-2 flex space-x-2">
+                <%= link_to 'Modifier', edit_article_comment_path(@article, comment), class: "text-blue-600 hover:underline text-sm", aria: { label: "Modifier le commentaire de #{comment.author}" } %>
+                <%= link_to 'Supprimer', article_comment_path(@article, comment), method: :delete, data: { confirm: "Supprimer ce commentaire ?" }, class: "text-red-600 hover:underline text-sm", aria: { label: "Supprimer le commentaire de #{comment.author}" } %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-gray-600 italic">Aucun commentaire pour cet article.</p>
+<% end %>
+
+<%= link_to "← Retour à l'article", article_path(@article), class: "inline-block mt-8 text-indigo-600 hover:underline font-semibold" %>
+
+<script src="https://cdn.tailwindcss.com"></script>

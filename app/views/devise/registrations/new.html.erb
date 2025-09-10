@@ -1,0 +1,59 @@
+
+<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+  <div class="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Créer un compte</h2>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+
+      <% if resource.errors.any? %>
+        <div class="bg-red-100 border border-red-300 text-red-700 p-4 rounded mb-4">
+          <ul class="list-disc list-inside text-sm">
+            <% resource.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <!-- Nom complet -->
+      <div>
+        <%= f.label :name, "Nom complet", class: "block text-sm font-medium text-gray-700" %>
+        <%= f.text_field :name, required: true, placeholder: "Jean Dupont", class: "mt-1 block w-full px-4 py-2 border border-gray-300 focus:ring focus:ring-blue-200 focus:outline-none rounded-md shadow-sm" %>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <%= f.label :email, "Adresse email", class: "block text-sm font-medium text-gray-700" %>
+        <%= f.email_field :email, autofocus: true, required: true, placeholder: "exemple@email.com", class: "mt-1 block w-full px-4 py-2 border border-gray-300 focus:ring focus:ring-blue-200 focus:outline-none rounded-md shadow-sm" %>
+      </div>
+
+      <!-- Mot de passe -->
+      <div>
+        <%= f.label :password, "Mot de passe", class: "block text-sm font-medium text-gray-700" %>
+        <%= f.password_field :password, required: true, autocomplete: "new-password", placeholder: "********", class: "mt-1 block w-full px-4 py-2 border border-gray-300 focus:ring focus:ring-blue-200 focus:outline-none rounded-md shadow-sm" %>
+      </div>
+
+      <!-- Confirmation du mot de passe -->
+      <div>
+        <%= f.label :password_confirmation, "Confirmation mot de passe", class: "block text-sm font-medium text-gray-700" %>
+        <%= f.password_field :password_confirmation, required: true, placeholder: "********", class: "mt-1 block w-full px-4 py-2 border border-gray-300 focus:ring focus:ring-blue-200 focus:outline-none rounded-md shadow-sm" %>
+      </div>
+
+      <!-- Sélection du compte -->
+      <div>
+        <%= f.label :account_id, "Compte", class: "block text-sm font-medium text-gray-700" %>
+        <%= f.collection_select :account_id, Account.order(:name), :id, :name, { prompt: "Sélectionner un compte" }, class: "mt-1 block w-full px-4 py-2 border border-gray-300 focus:ring focus:ring-blue-200 focus:outline-none rounded-md shadow-sm" %>
+      </div>
+
+      <!-- Bouton d'inscription -->
+      <div>
+        <%= f.submit "S'inscrire", class: "w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition font-semibold shadow-sm" %>
+      </div>
+
+    <% end %>
+
+    <div class="mt-6 text-center text-sm text-gray-600">
+      <%= link_to "Déjà inscrit ? Se connecter", new_session_path(resource_name), class: "text-blue-600 hover:underline" %>
+    </div>
+  </div>
+</div>

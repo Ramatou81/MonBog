@@ -1,0 +1,13 @@
+
+<h1>Créer un compte</h1>
+
+<%= form_with(model: @account) do |f| %>
+  <div>
+    <%= f.label :name, "Nom du compte" %>
+    <%= f.text_field :name, required: true %>
+  </div>
+
+  <div>
+    <%= f.submit "Créer le compte" %>
+  </div>
+<% end %>

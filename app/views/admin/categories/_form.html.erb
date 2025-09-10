@@ -1,0 +1,15 @@
+
+<%= form_with model: [:admin, @category], local: true do |form| %>
+ 
+  <div class="mb-4">
+    <%= form.label :name, "Nom", class: "block font-semibold" %>
+    <%= form.text_field :name, class: "w-full border rounded p-2", required: true %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.label :description, "Description", class: "block font-semibold" %>
+    <%= form.text_area :description, class: "w-full border rounded p-2", rows: 3 %>
+  </div>
+
+  <%= form.submit class: "bg-blue-600 text-white px-4 py-2 rounded" %>
+<% end %>

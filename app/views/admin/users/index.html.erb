@@ -1,0 +1,53 @@
+
+<h2 class="text-2xl font-semibold mb-4">Liste des utilisateurs du compte : <%= current_account.name %></h2>
+
+<table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
+  <thead class="bg-gray-100">
+    <tr>
+      <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Nom</th>
+      <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Email</th>
+      <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Rôle</th>
+      <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr class="border-b hover:bg-gray-50">
+        <td class="px-6 py-4 text-sm text-gray-800"><%= user.name.presence || '—' %></td>
+        <td class="px-6 py-4 text-sm text-gray-800"><%= user.email %></td>
+        <td class="px-6 py-4 text-sm text-gray-800">
+          <% if user != current_user %>
+            <%= form_with model: [:admin, user], url: admin_user_path(user), method: :patch, local: true, html: { class: 'inline-flex items-center space-x-2' } do |f| %>
+              <label for="user_role_<%= user.id %>" class="sr-only">Rôle</label>
+              <%= f.select :role,
+                    options_for_select(
+                      [['Administrateur', 'admin'],
+                       ['Rédacteur', 'redacteur'],
+                       ['Lecteur', 'lecteur']],
+                      user.role),
+                    {}, 
+                    id: "user_role_#{user.id}",
+                    class: 'px-2 py-1 border border-gray-300 rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200 ease-in-out' %>
+              <%= f.submit 'Mettre à jour', class: 'bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700' %>
+            <% end %>
+          <% else %>
+            <span class="text-gray-700 italic"><%= user.role.capitalize %> (vous)</span>
+          <% end %>
+        </td>
+        <td class="px-6 py-4 text-sm space-x-4">
+          <%= link_to 'Modifier', edit_admin_user_path(user), class: 'text-blue-600 hover:text-blue-800 font-medium' %>
+          <% if user != current_user %>
+            <%= link_to 'Supprimer', admin_user_path(user), method: :delete, data: { confirm: 'Êtes-vous sûr ?' }, class: 'text-red-600 hover:text-red-800 font-medium' %>
+          <% else %>
+            <span class="text-gray-400 italic">Suppression désactivée</span>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<div class="mt-6 flex flex-col sm:flex-row gap-4">
+  <%= link_to 'Ajouter un utilisateur', new_admin_user_path, class: 'inline-block px-6 py-2 text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-md' %>
+  <%= link_to 'Retour au Dashboard', admin_dashboard_path, class: 'inline-block px-6 py-2 text-white bg-gray-600 hover:bg-gray-700 rounded-lg shadow-md' %>
+</div>

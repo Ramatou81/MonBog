@@ -1,0 +1,22 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+  <div class="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Mot de passe oublié ?</h2>
+
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name)) do |f| %>
+      <div class="space-y-5">
+        <div>
+          <%= f.label :email, class: "block text-sm font-medium text-gray-700" %>
+          <%= f.email_field :email, autofocus: true, required: true, class: "mt-1 block w-full px-4 py-2 border rounded-md shadow-sm" %>
+        </div>
+
+        <div>
+          <%= f.submit "Envoyer les instructions", class: "w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 shadow-sm font-semibold" %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="mt-6 text-center text-sm text-gray-600">
+      <%= link_to "Retour à la connexion", new_session_path(resource_name), class: "text-blue-600 hover:underline" %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+
+<% content_for :title, "Créer un nouvel article" %>
+
+<div class="py-12 sm:px-6 lg:px-8 bg-gray-50">
+  <div class="max-w-lg mx-auto bg-white shadow overflow-hidden rounded-md">
+    <div class="px-6 py-8">
+      <h1 class="text-3xl font-semibold text-gray-900 mb-8">Créer un nouvel article</h1>
+      <p class="text-gray-600 mb-8 leading-relaxed">Veuillez remplir les informations de l'article pour le créer.</p>
+
+      <%= form_with model: [:admin, @article], local: true, html: { multipart: true } do |form| %>
+        <% if @article.errors.any? %>
+          <div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded mb-6" role="alert">
+            <p class="font-bold">Erreurs</p>
+            <ul class="list-disc ml-5">
+              <% @article.errors.full_messages.each do |message| %>
+                <li class="leading-relaxed"><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="mb-6">
+          <%= form.label :title, "Titre", class: "block text-gray-700 text-sm font-bold mb-2" %>
+          <%= form.text_field :title, required: true, placeholder: "Entrez le titre",
+                class: "shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline" %>
+        </div>
+
+        <div class="mb-8">
+          <%= form.label :content, "Contenu", class: "block text-gray-700 text-sm font-bold mb-2" %>
+          <%= form.text_area :content, rows: 7, required: true, placeholder: "Entrez le contenu",
+                class: "shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline" %>
+        </div>
+
+        <div class="mb-6">
+          <%= form.label :category_id, "Catégorie", class: "block text-gray-700 text-sm font-bold mb-2" %>
+          <%= form.collection_select :category_id, current_user.account.categories, :id, :name,
+                { include_blank: "Aucune catégorie" },
+                class: "shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline" %>
+        </div>
+
+        <div class="mb-6">
+          <%= form.label :status, "Statut", class: "block text-gray-700 text-sm font-bold mb-2" %>
+          <%= form.select :status, Article.statuses.keys.map { |status| [status.capitalize, status] }, {}, required: true,
+                class: "shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline" %>
+        </div>
+
+        <div class="mb-8">
+          <%= form.label :published_at, "Date de publication (optionnel)", class: "block text-gray-700 text-sm font-bold mb-2" %>
+          <%= form.datetime_local_field :published_at,
+                class: "shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline" %>
+        </div>
+
+        <div class="mb-8">
+          <%= form.label :images, "Images de l'article", class: "block text-gray-700 text-sm font-bold mb-2" %>
+          <%= form.file_field :images, multiple: true, direct_upload: true, accept: "image/*",
+                class: "shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline" %>
+        </div>
+
+        <div class="flex justify-end gap-4">
+          <%= link_to "Annuler", admin_dashboard_path,
+                class: "inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" %>
+          <%= form.submit "Créer l'article",
+                class: "inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent font-semibold rounded-md text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 text-lg" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+
+fr:
+  hello: "Bonjour"
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      long: "%d %B %Y à %H:%M"

@@ -1,0 +1,38 @@
+
+---
+ar_internal_metadata:
+  columns:
+  - key
+  - value
+  - created_at
+  - updated_at
+  records: 
+  - - environment
+    - development
+    - '2025-05-25 00:19:19.132123'
+    - '2025-05-25 00:19:19.132128'
+
+---
+users:
+  columns:
+  - id
+  - email
+  - encrypted_password
+  - reset_password_token
+  - reset_password_sent_at
+  - remember_created_at
+  - created_at
+  - updated_at
+  - role
+  - account_id
+  records: 
+  - - 1
+    - admin@example.com
+    - "$2a$12$QJqwIfHUqAizIIKfzh9Xnu/MWBGvChNC12kRNjyU7JMR9aOqB.P.S"
+    - 
+    - 
+    - 
+    - '2025-05-25 00:19:19.700580'
+    - '2025-05-25 00:19:19.700580'
+    - 1
+    - 

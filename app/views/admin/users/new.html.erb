@@ -1,0 +1,77 @@
+
+<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+  <div class="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Créer un compte utilisateur</h2>
+
+    <% if @user.errors.any? %>
+      <div class="mb-6 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative">
+        <strong class="font-bold">Erreurs :</strong>
+        <ul class="list-disc list-inside mt-1">
+          <% @user.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @user, url: admin_users_path, local: true, html: { class: "space-y-5" } do |f| %>
+
+      <!-- Nom -->
+      <div>
+        <%= f.label :name, "Nom", class: "block text-sm font-medium text-gray-700" %>
+        <%= f.text_field :name, required: true, class: "mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" %>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <%= f.label :email, "Adresse e-mail", class: "block text-sm font-medium text-gray-700" %>
+        <%= f.email_field :email, required: true, autocomplete: "email", class: "mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" %>
+      </div>
+
+      <!-- Password -->
+      <div>
+        <%= f.label :password, "Mot de passe", class: "block text-sm font-medium text-gray-700" %>
+        <div class="relative">
+          <%= f.password_field :password, id: "password", required: true, autocomplete: "new-password", class: "mt-1 block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" %>
+          <button type="button" onclick="toggleVisibility('password')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700" aria-label="Afficher / masquer le mot de passe">
+            👁️
+          </button>
+        </div>
+      </div>
+
+      <!-- Password confirmation -->
+      <div>
+        <%= f.label :password_confirmation, "Confirmation du mot de passe", class: "block text-sm font-medium text-gray-700" %>
+        <div class="relative">
+          <%= f.password_field :password_confirmation, id: "password_confirmation", required: true, autocomplete: "new-password", class: "mt-1 block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" %>
+          <button type="button" onclick="toggleVisibility('password_confirmation')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700" aria-label="Afficher / masquer la confirmation du mot de passe">
+            👁️
+          </button>
+        </div>
+      </div>
+
+      <!-- Role -->
+      <div>
+        <%= f.label :role, "Rôle", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= f.select :role, options_for_select([["Admin", "admin"], ["Rédacteur", "editor"], ["Lecteur", "reader"]], @user.role), { include_blank: "Sélectionnez un rôle" }, class: "mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" %>
+      </div>
+
+      <!-- Submit -->
+      <div>
+        <%= f.submit "Créer l'utilisateur", class: "w-full bg-green-700 text-white py-2 px-4 rounded-md hover:bg-green-800 shadow-sm font-semibold transition duration-200" %>
+      </div>
+
+    <% end %>
+
+    <div class="mt-6 text-center text-sm text-gray-600">
+      <%= link_to 'Retour', admin_users_path, class: 'text-blue-600 hover:underline' %>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleVisibility(id) {
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+  }
+</script>

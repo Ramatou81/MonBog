@@ -1,0 +1,41 @@
+
+<h2 class="text-3xl font-semibold mb-6 text-gray-800">Commentaires sur mes articles</h2>
+
+<% if @comments.any? %>
+  <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
+    <thead class="bg-gray-100">
+      <tr>
+        <th scope="col" class="px-6 py-3 text-left text-sm font-medium text-gray-600">Article</th>
+        <th scope="col" class="px-6 py-3 text-left text-sm font-medium text-gray-600">Auteur</th>
+        <th scope="col" class="px-6 py-3 text-left text-sm font-medium text-gray-600">Contenu</th>
+        <th scope="col" class="px-6 py-3 text-left text-sm font-medium text-gray-600">Statut</th>
+        <th scope="col" class="px-6 py-3 text-left text-sm font-medium text-gray-600">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @comments.each do |comment| %>
+        <tr class="border-b hover:bg-gray-50">
+          <td class="px-6 py-4 text-sm text-gray-800">
+            <%= link_to comment.article.title, redacteur_article_path(comment.article.secure_id), class: "text-blue-600 hover:underline" %>
+          </td>
+          <td class="px-6 py-4 text-sm text-gray-800">
+            <%= comment.display_author %>
+          </td>
+          <td class="px-6 py-4 text-sm text-gray-800 max-w-xs truncate">
+            <%= truncate(comment.content, length: 100) %>
+          </td>
+          <td class="px-6 py-4 text-sm text-gray-800 capitalize">
+            <%= comment.status %>
+          </td>
+          <td class="px-6 py-4 text-sm space-x-2">
+            <%= link_to 'Voir', redacteur_article_path(comment.article.secure_id), class: 'text-blue-600 hover:text-blue-800 font-medium' %>
+            <!-- Exemple bouton supprimer -->
+            <%= link_to 'Supprimer', redacteur_article_comment_path(comment.article.secure_id, comment), method: :delete, data: { confirm: 'Êtes-vous sûr ?' }, class: 'text-red-600 hover:text-red-800 font-medium' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="text-gray-600 text-sm">Aucun commentaire trouvé pour le moment.</p>
+<% end %>

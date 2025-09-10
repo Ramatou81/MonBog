@@ -1,0 +1,77 @@
+
+<%= form_with model: @article, url: admin_article_path(@article), method: :patch, html: { multipart: true } do |form| %>
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-800 flex items-center gap-3">
+      Modifier l’article
+    </h2>
+
+    <% if @article.errors.any? %>
+      <div class="bg-red-100 border-l-4 border-red-500 text-red-800 p-4 rounded-md" role="alert" aria-live="assertive">
+        <p class="font-semibold mb-2">Erreurs :</p>
+        <ul class="list-disc list-inside text-sm space-y-1">
+          <% @article.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="space-y-6">
+      <!-- Titre -->
+      <div>
+        <%= form.label :title, "Titre", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= form.text_field :title, class: "w-full max-w-full border rounded-lg px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500", required: true, autofocus: true %>
+      </div>
+
+      <!-- Contenu -->
+      <div>
+        <%= form.label :content, "Contenu", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= form.text_area :content, rows: 6, class: "w-full max-w-full border rounded-lg px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y", required: true %>
+      </div>
+
+      <!-- Statut -->
+      <div>
+        <%= form.label :status, "Statut", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= form.select :status, Article.statuses.keys.map { |s| [s.humanize.capitalize, s] },
+            { selected: @article.status.presence || 'draft' },
+            class: "w-full max-w-full border rounded-lg px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500", required: true %>
+      </div>
+
+ <!-- Images -->
+    <div>
+      <%= form.label :images, "Images (vous pouvez en sélectionner plusieurs)", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.file_field :images, multiple: true, direct_upload: true,
+          class: "mt-1 block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4
+                 file:rounded-md file:border-0 file:text-sm file:font-semibold
+                 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" %>
+    </div>
+
+    <!-- Images existantes (optionnel) -->
+    <% if @article.images.attached? %>
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <% @article.images.each do |image| %>
+          <div class="relative">
+            <%= image_tag image.variant(resize_to_limit: [300, 200]), class: "rounded-md shadow-md w-full" %>
+            <!-- Optionnel : bouton suppression ici -->
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+
+    </div>
+
+    <!-- Boutons -->
+    <div class="flex flex-col sm:flex-row justify-between items-center pt-6 gap-4">
+      <div class="flex items-center gap-2">
+        <%= form.submit "Enregistrer", class: "inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+      </div>
+
+     <%= link_to (request.referer || admin_dashboard_path), class: "text-sm text-gray-500 hover:text-gray-700 underline inline-flex items-center gap-1" do %>
+  <img src="https://img.icons8.com/ios-filled/24/circled-left-2.png" class="w-4 h-4" alt="Retour">
+  Annuler
+<% end %>
+
+    </div>
+  </div>
+<% end %>

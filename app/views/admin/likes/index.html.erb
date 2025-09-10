@@ -1,0 +1,37 @@
+
+<div class="px-4 sm:px-6 lg:px-8 py-8">
+  <h1 class="text-3xl font-semibold text-gray-900 mb-6">👍 Tous les Likes</h1>
+
+  <div class="overflow-x-auto bg-white shadow-lg rounded-2xl">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
+            Article
+          </th>
+          <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
+            Utilisateur
+          </th>
+          <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
+            Date
+          </th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <% @likes.each do |like| %>
+          <tr class="hover:bg-gray-50 transition-colors duration-150">
+            <td class="px-6 py-4 text-sm text-blue-600 font-medium">
+              <%= link_to like.article.title, admin_article_path(like.article.secure_id), class: "hover:underline" %>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-900">
+              <%= like.user.name.presence || like.user.email %>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-500">
+              <%= l(like.created_at, format: :short) %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
